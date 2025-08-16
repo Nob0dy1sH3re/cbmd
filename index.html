@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>参拜耄耋desuwa~</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      background: #0a0a1a;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      color: #fff;
+    }
+
+    /* 性能优化背景 */
+    .optimized-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(150, 60, 220, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(220, 70, 200, 0.3) 0%, transparent 45%),
+        linear-gradient(135deg, #120728 0%, #1d0a3f 40%, #2e0e63 100%);
+      overflow: hidden;
+      z-index: 1;
+      animation: bg-pulse 30s infinite alternate;
+      will-change: filter, background-position;
+    }
+
+    @keyframes bg-pulse {
+      0%, 100% {
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        filter: hue-rotate(20deg);
+      }
+    }
+
+    /* 主容器 */
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      overflow: hidden;
+      padding: 20px;
+      perspective: 1000px;
+      will-change: transform;
+    }
+
+    /* 标题 */
+    .title {
+      text-align: center;
+      margin-bottom: 40px;
+      z-index: 10;
+      animation: fade-in 2s ease-out;
+      will-change: transform;
+    }
+
+    .title h1 {
+      font-size: 3.5rem;
+      font-weight: 300;
+      letter-spacing: 8px;
+      color: #ffffff;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px rgba(180, 100, 255, 0.7);
+    }
+
+    /* 哈基米容器 */
+    .hkm-container {
+      position: relative;
+      width: 600px;
+      height: 350px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* 计时器 */
+    .timer {
+      position: relative;
+      z-index: 20;
+      margin-top: 50px;
+      padding: 25px 50px;
+      border-radius: 25px;
+      background: rgba(20, 10, 40, 0.4);
+      backdrop-filter: blur(15px);
+      text-align: center;
+      font-size: 1.5rem;
+      color: #e0d0ff;
+      animation: fade-in 2.5s ease-out;
+      border: 1px solid rgba(180, 100, 255, 0.5);
+      box-shadow: 0 0 30px rgba(150, 50, 250, 0.4);
+      will-change: transform;
+    }
+
+    .timer .inner {
+      padding: 20px;
+    }
+
+    .timer .seconds {
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: #e0b0ff;
+      display: inline-block;
+      min-width: 100px;
+      text-shadow: 0 0 10px rgba(220, 150, 255, 0.8);
+    }
+
+    .timer .grade {
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: #a0c0ff;
+      display: inline-block;
+      min-width: 200px;
+      text-shadow: 0 0 10px rgba(150, 200, 255, 0.8);
+    }
+
+    .timer-text {
+      font-size: 1.5rem;
+      color: #d0c0ff;
+      display: inline-block;
+      margin: 0 8px;
+    }
+
+    /* 页脚 */
+    .footer {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: rgba(180, 170, 220, 0.7);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      z-index: 10;
+      font-weight: 300;
+      animation: fade-in 3s ease-out;
+    }
+
+    /* 性能提示 */
+    .performance-tip {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #a0f0a0;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      z-index: 100;
+      animation: fade-in 1s ease-out;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .title h1 {
+        font-size: 2.5rem;
+        letter-spacing: 6px;
+      }
+      
+      .hkm-container {
+        width: 100%;
+        height: 280px;
+      }
+      
+      .timer {
+        width: 90%;
+        padding: 20px;
+        font-size: 1.3rem;
+      }
+      
+      .timer .seconds {
+        font-size: 2.2rem;
+      }
+      
+      .timer .grade {
+        font-size: 1.8rem;
+      }
+      
+      .timer-text {
+        font-size: 1.2rem;
+      }
+      
+      .performance-tip {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title h1 {
+        font-size: 2rem;
+      }
+      
+      .hkm-container {
+        height: 220px;
+      }
+      
+      .timer {
+        padding: 15px;
+      }
+    }
+    
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="optimized-background"></div>
+  
+  <div class="container">
+    <div class="performance-tip">Ciallo~</div>
+    
+    <div class="title">
+      <h1>哈基米</h1>
+      <p>耄耋的祠堂</p>
+    </div>
+    
+    <div class="hkm-container">
+      <canvas id="hkmCanvas"></canvas>
+    </div>
+    
+    <div class="timer">
+      <div class="inner">
+        <span class="timer-text">已朝拜</span> 
+        <span class="seconds">0</span> 
+        <span class="timer-text">秒了desuwa</span><br/>
+        <span class="timer-text">等级:</span> 
+        <span class="grade">哈气猫</span>
+      </div>
+    </div>
+    
+    <div class="footer">
+      Nob0dyH3re制作，关注塔菲谢谢喵~
+    </div>
+  </div>
+
+  <script>
+    // 帧率监控
+    let lastFrameTime = 0;
+    const frameRateElement = document.createElement('div');
+    frameRateElement.className = 'performance-tip';
+    frameRateElement.style.top = '60px';
+    document.body.appendChild(frameRateElement);
+    
+    // 获取Canvas元素和上下文
+    const canvas = document.getElementById('hkmCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // 设置Canvas尺寸
+    function resizeCanvas() {
+      canvas.width = Math.min(800, canvas.parentElement.clientWidth);
+      canvas.height = Math.min(450, canvas.parentElement.clientHeight);
+    }
+    
+    // 初始化尺寸
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    // 文字尺寸
+    const textDimensions = { width: 150, height: 150 };
+    
+    // 文字数据
+    const characters = ['哈', '基', '米'];
+    const textColors = ['#e0b0ff', '#a0c0ff', '#90e0e0'];
+    const textOffsets = [
+      { x: -200, y: 0 },
+      { x: 0, y: 0 },
+      { x: 200, y: 0 }
+    ];
+    
+    // 动画参数 - 优化性能
+    const loopingLayers = 18; // 减少层数
+    const offsetDistance = 50;
+    let currentOffset = 0;
+    const movementRange = 250;
+    
+    // 鼠标位置跟踪
+    const mouseOffset = { x: 0, y: 0 };
+    const movementOffset = { x: 0, y: 0 };
+    
+    // 等级系统
+    const levels = {
+      5: "哈气猫",
+      10: "圆头耄耋",
+      20: "曼波",
+      40: "叮咚鸡",
+      80: "大狗叫",
+      120: "小白手套",
+      180: "OTTO",
+      300: "高松灯",
+      500: "灵感菇",
+      800: "好猫"
+    };
+    
+    // 开始时间
+    const startTime = Date.now();
+    
+    // 监听鼠标移动 - 优化性能
+    let lastMouseEvent = 0;
+    window.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastMouseEvent > 16) { // 限制为60fps
+        mouseOffset.x = (e.clientX - window.innerWidth / 2) / window.innerWidth / 2 * movementRange * 1.2;
+        mouseOffset.y = (e.clientY - window.innerHeight / 2) / window.innerHeight / 2 * movementRange * 1.2;
+        lastMouseEvent = now;
+      }
+    });
+    
+    // 线性插值函数
+    function lerp(start, end, amount) {
+      return start * (1 - amount) + end * amount;
+    }
+    
+    // 绘制文字 - 性能优化版本
+    function drawText(char, x, y, size, color, opacity, layerIndex) {
+      ctx.save();
+      
+      // 优化：减少复杂变换
+      const time = Date.now() / 1000;
+      const distortX = Math.sin(time * 0.8 + layerIndex * 0.2) * 10 * (1 - opacity);
+      const distortY = Math.cos(time * 0.7 + layerIndex * 0.3) * 8 * (1 - opacity);
+      
+      ctx.translate(x + distortX, y + distortY);
+      
+      // 优化：减少阴影强度
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8 * opacity;
+      
+      // 设置字体样式
+      ctx.font = `bold ${size}px 'Microsoft YaHei', sans-serif`;
+      ctx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.8})`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      // 绘制文字
+      ctx.fillText(char, 0, 0);
+      
+      ctx.restore();
+    }
+    
+    // 绘制主文字 - 单独优化
+    function drawMainText(char, x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      
+      // 优化：使用更高效的脉动效果
+      const pulse = Math.sin(Date.now() / 1000) * 5;
+      const pulseSize = size + pulse;
+      
+      // 优化：简化阴影
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 15;
+      
+      ctx.font = `bold ${pulseSize}px 'Microsoft YaHei', sans-serif`;
+      ctx.fillStyle = `rgba(255, 255, 255, 1)`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      ctx.fillText(char, 0, 0);
+      
+      ctx.restore();
+    }
+    
+    // 帧率控制变量
+    let lastRenderTime = 0;
+    const targetFPS = 60;
+    const frameInterval = 1000 / targetFPS;
+    
+    // 绘制循环动画 - 性能优化版本
+    function drawLoop(timestamp) {
+      // 帧率控制
+      if (timestamp - lastRenderTime < frameInterval) {
+        requestAnimationFrame(drawLoop);
+        return;
+      }
+      
+      lastRenderTime = timestamp;
+      
+      // 计算帧率
+      const deltaTime = timestamp - lastFrameTime;
+      const fps = Math.round(1000 / deltaTime);
+      frameRateElement.textContent = `FPS: ${fps}`;
+      lastFrameTime = timestamp;
+      
+      // 清除画布
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // 更新运动偏移量 - 优化性能
+      movementOffset.x = lerp(movementOffset.x, mouseOffset.x, 0.1);
+      movementOffset.y = lerp(movementOffset.y, mouseOffset.y, 0.1);
+      
+      // 绘制多层文字 - 优化性能
+      const startLayer = Math.max(1, loopingLayers - 10); // 减少绘制层数
+      for (let i = loopingLayers; i >= startLayer; i--) {
+        const offset = i * offsetDistance + currentOffset;
+        const opacity = 0.5 - (i / loopingLayers) * 0.45;
+        const scale = 1 + (i / loopingLayers) * 0.6;
+        
+        characters.forEach((char, index) => {
+          const moveFactor = 1.5;
+          const x = canvas.width / 2 + textOffsets[index].x + movementOffset.x * moveFactor * (1 - i/loopingLayers);
+          const y = canvas.height / 2 + textOffsets[index].y + movementOffset.y * moveFactor * (1 - i/loopingLayers);
+          const size = textDimensions.width * scale;
+          
+          drawText(char, x, y, size, textColors[index], opacity, i);
+        });
+      }
+      
+      // 绘制最前面的文字
+      characters.forEach((char, index) => {
+        const x = canvas.width / 2 + textOffsets[index].x;
+        const y = canvas.height / 2 + textOffsets[index].y;
+        drawMainText(char, x, y, textDimensions.width, textColors[index]);
+      });
+      
+      // 更新偏移量
+      currentOffset += 0.5;
+      if (currentOffset >= offsetDistance) {
+        currentOffset = 0;
+      }
+      
+      // 更新计时器
+      const newTime = Math.floor((Date.now() - startTime) / 1000);
+      document.querySelector('.seconds').textContent = newTime;
+      
+      // 更新等级
+      let highestLevel = "哈气猫";
+      for (const [time, title] of Object.entries(levels)) {
+        if (newTime >= parseInt(time)) {
+          highestLevel = title;
+        }
+      }
+      document.querySelector('.grade').textContent = highestLevel;
+      
+      // 继续动画循环
+      requestAnimationFrame(drawLoop);
+    }
+    
+    // 开始动画
+    requestAnimationFrame((timestamp) => {
+      lastFrameTime = timestamp;
+      drawLoop(timestamp);
+    });
+    
+    // 性能优化提示
+    setTimeout(() => {
+      frameRateElement.style.display = 'none';
+    }, 5000);
+  </script>
+</body>
+</html>
